@@ -1,5 +1,3 @@
-export { conductAccuracyTest } from './actions/conductAccuracyTest.js';
-export { dispatchRobotUnit } from './actions/dispatchRobotUnit.js';
-export { issueAccuracyCertificate } from './actions/issueAccuracyCertificate.js';
-export { recordConformityAudit } from './actions/recordConformityAudit.js';
-export { registerUnitIntake } from './actions/registerUnitIntake.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
