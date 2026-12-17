@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MachineToolUnit } from './MachineToolUnit.js';
+import type { Isic2822ConceptNode } from './Isic2822ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AccuracyCertificate {
+export namespace Isic2822CrosswalkEdge {
   export type PropertyKeys =
-    | 'certificateNumber'
-    | 'certifiedAccuracyMm'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedTimestamp'
-    | 'issuingAuthority'
-    | 'isValid'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly certifiedUnit: $SingleLinkAccessor<MachineToolUnit>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2822ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificateNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificateNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertifiedAccuracyMm'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certifiedAccuracyMm: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace AccuracyCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace AccuracyCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace AccuracyCertificate {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AccuracyCertificate, AccuracyCertificate.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2822CrosswalkEdge, Isic2822CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AccuracyCertificate.Props = keyof AccuracyCertificate.Props,
-  > = $Osdk.Instance<AccuracyCertificate, OPTIONS, K>;
+    K extends keyof Isic2822CrosswalkEdge.Props = keyof Isic2822CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2822CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AccuracyCertificate.Props = keyof AccuracyCertificate.Props,
+    K extends keyof Isic2822CrosswalkEdge.Props = keyof Isic2822CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AccuracyCertificate extends $ObjectTypeDefinition {
+export interface Isic2822CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AccuracyCertificate';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2822CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AccuracyCertificate.ObjectSet;
-    props: AccuracyCertificate.Props;
-    linksType: AccuracyCertificate.Links;
-    strictProps: AccuracyCertificate.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AccuracyCertificate';
-    description: 'An issued certificate confirming ISO 230 accuracy compliance for a machine tool unit.';
-    displayName: 'Accuracy Certificate';
+    objectSet: Isic2822CrosswalkEdge.ObjectSet;
+    props: Isic2822CrosswalkEdge.Props;
+    linksType: Isic2822CrosswalkEdge.Links;
+    strictProps: Isic2822CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2822CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2822 concepts to external registries.';
+    displayName: 'ISIC-2822 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface AccuracyCertificate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certifiedUnit: $ObjectMetadata.Link<MachineToolUnit, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2822ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificateNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      certificateNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertifiedAccuracyMm'
+       *   display name: 'ConceptNodeId'
        */
-      certifiedAccuracyMm: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface AccuracyCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface AccuracyCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTimestamp'
+       *   display name: 'MappingRelation'
        */
-      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'RepositoryAnchorId'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface AccuracyCertificate extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AccuracyCertificate';
+    rid: 'ri.Isic2822CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AccuracyCertificate = {
+export const Isic2822CrosswalkEdge = {
   type: 'object',
-  apiName: 'AccuracyCertificate',
+  apiName: 'Isic2822CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AccuracyCertificate',
+    rid: 'ri.Isic2822CrosswalkEdge',
   },
-} satisfies AccuracyCertificate & { internalDoNotUseMetadata: { rid: string } } as AccuracyCertificate;
+} satisfies Isic2822CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2822CrosswalkEdge;

@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AccuracyTestRecord } from './AccuracyTestRecord.js';
-import type { DesignRuleSet } from './DesignRuleSet.js';
-import type { AccuracyCertificate } from './AccuracyCertificate.js';
-import type { RobotDispatchOrder } from './RobotDispatchOrder.js';
-import type { ConformityAuditEntry } from './ConformityAuditEntry.js';
+import type { Isic2822SchemeEntry } from './Isic2822SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MachineToolUnit {
+export namespace Isic2822Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designWeightKg'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isDispatched'
-    | 'machineType'
-    | 'unitSerialNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly accuracyTests: AccuracyTestRecord.ObjectSet;
-    readonly auditEntries: $SingleLinkAccessor<ConformityAuditEntry>;
-    readonly certificates: AccuracyCertificate.ObjectSet;
-    readonly conformingRuleSets: DesignRuleSet.ObjectSet;
-    readonly dispatchOrders: $SingleLinkAccessor<RobotDispatchOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2822SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,21 +52,9 @@ export namespace MachineToolUnit {
     /**
      *   property status: active
      *
-     *   display name: 'DesignWeightKg'
-     */
-    readonly designWeightKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,27 +70,39 @@ export namespace MachineToolUnit {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDispatched'
+     *   display name: 'ReceiptId'
      */
-    readonly isDispatched: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MachineType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly machineType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitSerialNumber'
+     *   display name: 'RootCid'
      */
-    readonly unitSerialNumber: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,38 +115,44 @@ export namespace MachineToolUnit {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MachineToolUnit, MachineToolUnit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2822Receipt, Isic2822Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MachineToolUnit.Props = keyof MachineToolUnit.Props,
-  > = $Osdk.Instance<MachineToolUnit, OPTIONS, K>;
+    K extends keyof Isic2822Receipt.Props = keyof Isic2822Receipt.Props,
+  > = $Osdk.Instance<Isic2822Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MachineToolUnit.Props = keyof MachineToolUnit.Props,
+    K extends keyof Isic2822Receipt.Props = keyof Isic2822Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MachineToolUnit extends $ObjectTypeDefinition {
+export interface Isic2822Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MachineToolUnit';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2822Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MachineToolUnit.ObjectSet;
-    props: MachineToolUnit.Props;
-    linksType: MachineToolUnit.Links;
-    strictProps: MachineToolUnit.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MachineToolUnit';
-    description: 'A manufactured metal-forming machine or machine tool unit tracked from intake through accuracy testing to dispatch.';
-    displayName: 'Machine Tool Unit';
+    objectSet: Isic2822Receipt.ObjectSet;
+    props: Isic2822Receipt.Props;
+    linksType: Isic2822Receipt.Links;
+    strictProps: Isic2822Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2822Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2822.';
+    displayName: 'ISIC-2822 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,22 +160,24 @@ export interface MachineToolUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      accuracyTests: $ObjectMetadata.Link<AccuracyTestRecord, true>;
-      auditEntries: $ObjectMetadata.Link<ConformityAuditEntry, false>;
-      certificates: $ObjectMetadata.Link<AccuracyCertificate, true>;
-      conformingRuleSets: $ObjectMetadata.Link<DesignRuleSet, true>;
-      dispatchOrders: $ObjectMetadata.Link<RobotDispatchOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2822SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +187,9 @@ export interface MachineToolUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DesignWeightKg'
-       */
-      designWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,27 +205,39 @@ export interface MachineToolUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDispatched'
+       *   display name: 'ReceiptId'
        */
-      isDispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineType'
+       *   display name: 'RepositoryAnchorId'
        */
-      machineType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitSerialNumber'
+       *   display name: 'RootCid'
        */
-      unitSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,22 +250,28 @@ export interface MachineToolUnit extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MachineToolUnit';
+    rid: 'ri.Isic2822Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MachineToolUnit = {
+export const Isic2822Receipt = {
   type: 'object',
-  apiName: 'MachineToolUnit',
+  apiName: 'Isic2822Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MachineToolUnit',
+    rid: 'ri.Isic2822Receipt',
   },
-} satisfies MachineToolUnit & { internalDoNotUseMetadata: { rid: string } } as MachineToolUnit;
+} satisfies Isic2822Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2822Receipt;
